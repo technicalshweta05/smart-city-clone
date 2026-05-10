@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet" type="text/css">
+    
+
+    <title>Document</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+            font-family: sans-serif;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+        }
+        header{
+            display: flex;
+            box-shadow: 0px 2px 10px 0px #ccc;
+            justify-content: space-between;
+            padding: 0px 50px;
+            align-items: center;
+        }
+        header nav ul{
+            display: flex;
+            gap:30px;
+
+        }
+        header nav ul li a{
+            color:black;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .mIcon{
+            display: none;
+        }
+        .header-right{
+            display:flex;
+            gap:15px;
+            align-items:center;
+        }
+
+        .book-btn{
+            background:#28a745;
+            color:#fff;
+            padding:10px 18px;
+            border-radius:4px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .call-btn{
+            border:2px solid orange;
+            color:orange;
+            padding:8px 15px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        .form-popup{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .form-content{
+            width: 520px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .form-content h2{
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .sub-text{
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .form-content input,
+        .form-content textarea{
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            background: #f5f5f5;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        .form-content textarea{
+            height: 100px;
+            resize: none;
+        }
+
+        .phone-box{
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+
+        .phone-box .flag{
+            padding: 10px;
+            border-right: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .phone-box input{
+            border: none;
+            background: transparent;
+            margin: 0;
+        }
+
+        .send-btn{
+            width: 100%;
+            padding: 14px;
+            background: #3aaa35;
+            color: #fff;
+            border: none;
+            margin-top: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .close-btn{
+           position: absolute;
+           right: 15px;
+           top: 10px;
+           font-size: 20px;
+           cursor: pointer;
+        }
+
+
+        @media only screen and (min-width: 200px) and (max-width:575px){
+            header nav{
+                position: fixed;
+                top:0px;
+                background: #ccc;
+                width:80%;
+                left:0px;
+                padding: 10px;
+                height:100vh;
+                left:-100%;
+                transition: 0.5s;
+            }
+            header nav ul{
+                flex-direction: column;
+            }
+            .mIcon{
+                display: block;
+                cursor: pointer;
+            }
+            .showMenu{
+                left:0px !important;
+            }
+            .header-right{
+                display:none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <figure>
+            <img src="https://smartcitymohaliplots.realtynivesh.com/Logo.svg" width="100"/>
+        </figure>
+
+        <i class="fa-solid fa-bars mIcon"></i>
+
+        <nav>
+            <ul>
+                
+                <li><a href="#">Overview</a></li> 
+                <li><a href="#">Project Highlights</a></li>
+                <li><a href="#">Site Plan</a></li>
+                <li><a href="#">Location</a></li>
+                <li><a href="#">Price List</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+        
+        <a href="#" class="book-btn" onclick="openForm()">Book Online</a>
+        <a href="#" class="call-btn">Call us at: 9896216660</a>
+    </div>
+    </header>
+
+    <div class="form-popup" id="formBox">
+    <div class="form-content">
+        <span class="close-btn" onclick="closeForm()">×</span>
+
+        <h2>Enquire Now</h2>
+        <p class="sub-text">
+            Feel free to contact us if you need any assistance, any help or another question.
+        </p>
+
+        <input type="text" placeholder="NAME">
+        <input type="email" placeholder="EMAIL">
+
+        <div class="phone-box">
+            <span class="flag">🇮🇳 +91</span>
+            <input type="text" placeholder="PHONE NUMBER">
+        </div>
+
+        <textarea placeholder="MESSAGE"></textarea>
+
+        <button class="send-btn">SEND</button>
+    </div>
+</div>
+</div>
+</body>
+
+<script>
+      let mIcon=document.querySelector(".mIcon")
+      let navElement=document.querySelector("nav")
+
+      mIcon.addEventListener("click",()=>{
+
+        mIcon.classList.toggle('fa-bars')
+        mIcon.classList.toggle('fa-xmark')
+        navElement.classList.toggle('showMenu')
+      })
+
+
+      let formBox = document.getElementById("formBox");
+
+      function openForm(){
+          formBox.style.display = "flex";
+      }
+
+      function closeForm(){
+          formBox.style.display = "none";
+      }
+</script>
+
+</html>
